@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة الآراء · محمود صلاح</title>
+<meta name="theme-color" content="#122533">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1620;--tx:#f4f2ed;--mut:#a7b4bd;--ac:#5CD6FF;--gl:rgba(135,185,219,.1);--gb:rgba(255,255,255,.17);--sh:rgba(0,0,0,.45);--fb:rgba(255,255,255,.07);--ok:#3df080;--er:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:300 1.0625rem/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100dvh;padding:clamp(1rem,4vw,2.5rem)}
+.w{width:min(100%,52rem);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+h1{font-size:clamp(1.3rem,4vw,1.7rem);font-weight:700}
+.g{background:var(--gl);border:1px solid var(--gb);border-radius:1.4rem;box-shadow:0 10px 40px var(--sh);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+.card{padding:clamp(1.2rem,4vw,2rem);margin-bottom:1rem}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:99px;font:inherit;font-weight:700;font-size:.95rem;border:0;cursor:pointer;background:linear-gradient(135deg,#5CD6FF,#87B9DB);color:#07131c;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.b:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(92,214,255,.35)}
+.b.s{background:var(--fb);color:var(--tx);border:1px solid var(--gb)}
+.b.d{background:#ff6b6b;color:#2a0000}
+.b[disabled]{opacity:.55;pointer-events:none}
+p{color:var(--mut)}
+.msg{margin-top:1rem;font-size:.95rem;min-height:1.4rem}
+.msg.ok{color:var(--ok)}.msg.er{color:var(--er)}
+.rv{display:grid;gap:.55rem;padding:1.1rem 1.2rem;border:1px solid var(--gb);border-radius:1rem;background:var(--fb);margin-bottom:.8rem}
+.rv .top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.rv b{font-weight:700}
+.rv .meta{color:var(--mut);font-size:.85rem}
+.rv .st{color:var(--ac);letter-spacing:.1em}
+.rv p{color:var(--tx);font-size:.98rem}
+.hide{display:none!important}
+#list{margin-top:1rem}
+.count{color:var(--mut);font-size:.9rem;margin-bottom:.8rem}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <h1>إدارة آراء العملاء</h1>
+    <div id="who" class="meta" style="color:var(--mut);font-size:.9rem"></div>
+  </header>
+
+  <section id="signin" class="g card">
+    <p style="margin-bottom:1rem">الصفحة دي لصاحب الموقع بس. اضغط الزرار وهنبعتلك رابط دخول على بريدك، افتح الرسالة على نفس الجهاز واضغط الرابط.</p>
+    <button class="b" id="send">ابعتلي رابط الدخول</button>
+    <p class="msg" id="m1" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="panel" class="hide">
+    <div class="g card" style="display:flex;gap:.7rem;flex-wrap:wrap;align-items:center">
+      <button class="b s" id="reload">تحديث القائمة</button>
+      <button class="b s" id="out">تسجيل خروج</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list"></div>
+    <p class="msg" id="m2" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var URLB='https://mrjlvdctdoncetzfcikt.supabase.co';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yamx2ZGN0ZG9uY2V0emZjaWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTcxOTUsImV4cCI6MjExMTk3MzE5NX0.bHwm9qXX5rRhx52FJfw_YmdMfgEEpfmes7c5BEPo8Zw';
+  var OWNER='c50920f7-0b10-494b-b202-c51011c2aa50';
+  var EMAIL='svlvh51@gmail.com';
+  var $=function(s){return document.querySelector(s)};
+  var S={};
+  try{S=JSON.parse(localStorage.getItem('rv_session')||'{}')}catch(e){S={}}
+
+  function save(){try{localStorage.setItem('rv_session',JSON.stringify(S))}catch(e){}}
+  function clear(){S={};try{localStorage.removeItem('rv_session')}catch(e){}}
+
+  /* الرابط اللي بيرجع من الإيميل بيجيب التوكن في الـhash */
+  function fromHash(){
+    if(!location.hash||location.hash.length<3)return false;
+    var p=new URLSearchParams(location.hash.slice(1));
+    var a=p.get('access_token'),r=p.get('refresh_token');
+    if(!a)return false;
+    S={access_token:a,refresh_token:r||'',at:Date.now()};
+    save();
+    history.replaceState(null,'',location.pathname+location.search);
+    return true;
+  }
+
+  function api(path,opt){
+    opt=opt||{};
+    var h=Object.assign({'apikey':KEY,'Authorization':'Bearer '+(S.access_token||KEY),'Content-Type':'application/json'},opt.headers||{});
+    return fetch(URLB+'/rest/v1/reviews'+path,Object.assign({},opt,{headers:h}));
+  }
+
+  async function refresh(){
+    if(!S.refresh_token)return false;
+    try{
+      var r=await fetch(URLB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});
+      if(!r.ok)return false;
+      var j=await r.json();
+      S.access_token=j.access_token;S.refresh_token=j.refresh_token||S.refresh_token;S.at=Date.now();save();
+      return true;
+    }catch(e){return false}
+  }
+
+  function esc(s){return String(s==null?'':s)}
+
+  function card(r){
+    var d=document.createElement('article');d.className='rv';d.dataset.id=r.id;
+    var top=document.createElement('div');top.className='top';
+    var left=document.createElement('div');
+    var b=document.createElement('b');b.textContent=esc(r.name);
+    var m=document.createElement('div');m.className='meta';m.textContent=esc(r.project)+(r.created_at?' · '+new Date(r.created_at).toLocaleString('ar-EG'):'');
+    left.append(b,m);
+    var right=document.createElement('div');right.style.cssText='display:flex;gap:.6rem;align-items:center;flex-wrap:wrap';
+    var st=document.createElement('span');st.className='st';var k=Math.min(5,Math.max(1,Number(r.rating)||0));st.textContent='★'.repeat(k)+'☆'.repeat(5-k);
+    var del=document.createElement('button');del.className='b d';del.type='button';del.textContent='امسح الرأي';
+    del.onclick=function(){remove(r,del)};
+    right.append(st,del);
+    top.append(left,right);
+    var p=document.createElement('p');p.textContent=esc(r.body);
+    d.append(top,p);
+    return d;
+  }
+
+  async function load(){
+    $('#m2').textContent='';$('#m2').className='msg';
+    var r=await api('?select=id,name,project,body,rating,created_at&order=created_at.desc&limit=500');
+    if(r.status===401&&await refresh())r=await api('?select=id,name,project,body,rating,created_at&order=created_at.desc&limit=500');
+    if(!r.ok){$('#m2').className='msg er';$('#m2').textContent='مش قادر أجيب الآراء (كود '+r.status+'). جرّب تسجّل خروج وتدخل تاني.';return}
+    var rows=await r.json();
+    var list=$('#list');list.textContent='';
+    rows.forEach(function(x){list.append(card(x))});
+    $('#count').textContent=rows.length?('عدد الآراء: '+rows.length):'مفيش آراء لسه';
+    if(!rows.length){var e=document.createElement('p');e.style.color='var(--mut)';e.textContent='مفيش آراء لحد دلوقتي.';list.append(e)}
+  }
+
+  async function remove(r,btn){
+    if(!confirm('تمسح رأي "'+(r.name||'')+'" نهائي؟'))return;
+    btn.disabled=true;btn.textContent='بمسح…';
+    var res=await api('?id=eq.'+encodeURIComponent(r.id),{method:'DELETE',headers:{'Prefer':'return=representation'}});
+    if(res.status===401&&await refresh())res=await api('?id=eq.'+encodeURIComponent(r.id),{method:'DELETE',headers:{'Prefer':'return=representation'}});
+    if(!res.ok){btn.disabled=false;btn.textContent='امسح الرأي';$('#m2').className='msg er';$('#m2').textContent='المسح فشل (كود '+res.status+').';return}
+    var gone=await res.json().catch(function(){return []});
+    if(!gone||!gone.length){
+      btn.disabled=false;btn.textContent='امسح الرأي';
+      $('#m2').className='msg er';$('#m2').textContent='الحساب ده مش مسموح له يمسح. سجّل دخول بحساب صاحب الموقع.';
+      return;
+    }
+    var el=document.querySelector('.rv[data-id="'+r.id+'"]');if(el)el.remove();
+    $('#m2').className='msg ok';$('#m2').textContent='تم المسح.';
+    var n=document.querySelectorAll('#list .rv').length;
+    $('#count').textContent=n?('عدد الآراء: '+n):'مفيش آراء لسه';
+  }
+
+  function show(){
+    var inSession=!!S.access_token;
+    $('#signin').classList.toggle('hide',inSession);
+    $('#panel').classList.toggle('hide',!inSession);
+    $('#who').textContent=inSession?('داخل كصاحب الموقع · '+EMAIL):'';
+    if(inSession)load();
+  }
+
+  $('#send').onclick=async function(){
+    var b=this;b.disabled=true;
+    $('#m1').className='msg';$('#m1').textContent='ببعت…';
+    try{
+      var r=await fetch(URLB+'/auth/v1/otp',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:EMAIL,create_user:false,options:{email_redirect_to:location.origin+location.pathname}})});
+      if(r.ok){$('#m1').className='msg ok';$('#m1').textContent='اتبعت. افتح بريد '+EMAIL+' واضغط الرابط.'}
+      else{var t=await r.text();$('#m1').className='msg er';$('#m1').textContent='مش اتبعت (كود '+r.status+'). '+t.slice(0,120)}
+    }catch(e){$('#m1').className='msg er';$('#m1').textContent='مشكلة اتصال، جرّب تاني.'}
+    b.disabled=false;
+  };
+  $('#reload').onclick=load;
+  $('#out').onclick=function(){clear();show()};
+
+  fromHash();
+  show();
+})();
+</script>
+</body>
+</html>
