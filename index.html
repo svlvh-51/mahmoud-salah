@@ -340,12 +340,15 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
   <div style="display:flex;justify-content:center;margin-top:1.4rem"><button type="button" class="b s" id="rmore" hidden>شوف آراء أكتر</button></div>
   <form id="rform" class="rv" style="display:grid;gap:1.1rem;max-width:34rem;margin:2.6rem auto 0">
     <h3 data-t="rfh" style="font-size:1.25rem">اكتب رأيك</h3>
-    <label class="f"><span data-t="rn">اسمك</span><input class="fi" name="n" required minlength="2" maxlength="60" autocomplete="name"></label>
-    <label class="f"><span data-t="fr">اسم المشروع</span><input class="fi" name="ro" required minlength="2" maxlength="60"></label>
-    <div class="f"><span id="rlbl" data-t="rr">تقييمك</span><div id="stars" role="radiogroup" aria-labelledby="rlbl"></div></div>
-    <label class="f"><span data-t="rvt">احكيلي عن تجربتك</span><textarea class="fi" name="t" required minlength="10" maxlength="600"></textarea></label>
-    <div aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input name="hp" tabindex="-1" autocomplete="off"></label></div>
-    <button class="b p" type="submit" id="rb" data-t="rvs" style="justify-self:center">انشر رأيي</button>
+    <div id="who" class="who" hidden style="align-items:center;gap:.7rem;display:flex">
+      <img id="wav" alt="" width="40" height="40" style="border-radius:50%;object-fit:cover">
+      <b id="wnm"></b>
+      <button type="button" class="b s sm" id="rout" data-t="gso" style="margin-inline-start:auto">خروج</button>
+    </div>
+    <p id="rgsi" style="text-align:center;color:var(--muted)"><span data-t="gsi">سجّل دخول بجوجل وشاركنا رأيك</span></p>
+    <button type="button" class="b p" id="rgin" style="justify-self:center">Google</button>
+    <label class="f" id="rwrap" hidden><span data-t="rvt">احكيلي عن تجربتك</span><textarea class="fi" name="t" required minlength="2" maxlength="1200"></textarea></label>
+    <button class="b p" type="submit" id="rb" data-t="rvs" style="justify-self:center" hidden>انشر رأيي</button>
     <p class="rs" id="rs" role="status" aria-live="polite"></p>
   </form>
 </div></section>
@@ -375,7 +378,6 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
   <fieldset class="stp" hidden><legend data-t="fbd">ميزانيتك التقريبية</legend><div class="chips" id="bud"></div></fieldset>
   <fieldset class="stp" hidden>
     <label class="f"><span data-t="fn">الاسم</span><input class="fi" name="n" required maxlength="60" autocomplete="name"></label>
-    <label class="f"><span data-t="fp">رقم الموبايل</span><input class="fi" name="p" type="tel" inputmode="tel" dir="ltr" required pattern="[0-9+\s]{8,16}" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
     <label class="f"><span data-t="fd">وصف المشروع</span><textarea class="fi" name="d" required maxlength="800" data-p="pd" placeholder="احكيلي عن فكرتك وهدفك…"></textarea></label>
   </fieldset>
   <div class="nav2"><button type="button" class="b s sm" id="bk" data-t="bk" hidden>رجوع</button><button type="button" class="b p" id="nx" data-t="nx">التالي</button><button type="submit" class="b p" id="sd" data-t="send" hidden>ابعت على واتساب</button></div>
@@ -386,8 +388,8 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
    الجدول: public.reviews — القراءة والكتابة مفتوحتين للزوار عشان الرأي يظهر فوراً،
    والحذف مسموح لصاحب الحساب بس، وده متفرض في قاعدة البيانات نفسها (RLS policy) مش في الكود.
    المفتاح اللي تحت عام بطبيعته (بيتبعت للمتصفح زي أي مفتاح anon)، والحماية الحقيقية في القواعد. */
-const SUPABASE_URL='https://mrjlvdctdoncetzfcikt.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yamx2ZGN0ZG9uY2V0emZjaWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTcxOTUsImV4cCI6MjExMTk3MzE5NX0.bHwm9qXX5rRhx52FJfw_YmdMfgEEpfmes7c5BEPo8Zw';
+const SUPABASE_URL='https://jqhrseiyjypdzsynnqbw.supabase.co';
+const SUPABASE_KEY='sb_publishable_GIv_YoYrmQmpI45OVpg2Ng_Bz0ghhDA';
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],D=document.documentElement;
 const WA='201554276428',BE='https://www.behance.net/mahmoudsalah_';
@@ -413,7 +415,7 @@ svh:"What I do",svp:"From design to marketing and media buying: everything your 
 sv:[["Graphic Design","Posts, ads and visuals that grab attention and deliver your message clearly."],["Brand Identity","Logos and full identity systems that make your brand memorable."],["Print & Packaging","Flyers, brochures, catalogs and packaging, print-ready with accurate color."],["Social Media","Posts, stories and covers with a consistent look across your platforms."],["Marketing","A clear marketing plan: audience, message and the channels to reach them."],["Media Buying","Paid ads on Meta Ads, competitor research via Ads Library, results optimized by the numbers."],["Ad Campaigns","Full campaigns from idea and design through launch and follow-up."],["AI Tools","AI for ideas, analysis and design to work faster and raise quality."]],
 wkh:"Selected work",wkp:"A portfolio organized by section. Open it and browse without leaving the site.",wkb:"More on Behance ↗",
 abh:"About",abp:"I'm Mahmoud Salah, a graphic designer and marketer from Shibin Al-Qanater. I work with individuals, startups, brands and agencies: visual identities, social media and print, plus marketing and paid campaigns. One principle: design has to solve a problem, not just look good. I've worked in armored doors and decor, print and prepress, gyms and fitness, medical and scientific sectors. I hold a Graphic Design certificate from Amin Academy and a Marketing certificate from DMA, study Business Administration (marketing track), and share what I learn in short content as Junior Vibes.",
-rvh:"Client reviews",rvp:"Your experience helps other people decide with confidence.",rve:"No reviews yet. Be the first to share your experience ✨",rfh:"Write a review",rn:"Your name",rr:"Your rating",rvt:"Tell me about your experience",rvs:"Post my review",rmore:"Show more reviews ({n})",rneed:"Pick your rating first (1 to 5 stars).",rshort:"Name and project need at least 2 characters, and the review at least 10.",rwait:"Please wait a little before posting another review.",fn:"Your name",
+rvh:"Client reviews",rvp:"Your experience helps other people decide with confidence.",rve:"No reviews yet. Be the first to share your experience ✨",rfh:"Write a review",rn:"Your name",rr:"Your rating",rvt:"Tell me about your experience",rvs:"Post my review",rmore:"Show more reviews ({n})",rneed:"Pick your rating first (1 to 5 stars).",rshort:"Please write at least 2 characters.",rwait:"Please wait a little before posting another review.",fn:"Your name",
 cth:"Ready to start your project?",ctp:"Send me the details and I'll reply on WhatsApp.",fp:"Phone number",fv:"Service needed",fd:"Project description",pd:"Tell me about your idea and goal…",send:"Send via WhatsApp",dt:"Design request",mt:"Marketing request",fr:"Project name",dm:"Sample review",lo:"Reviews are not enabled yet. They will work once the database is connected.",sb:"Request this",pfb:"View my portfolio",pft:"My full portfolio",pfd:"Brand identities, campaigns, social media and company work, organized in one place with an index to jump around.",pft2:"Portfolio",pfa:"All",pfi:"The portfolio file",pfit:"Cover and the first two pages",pfe:"Closing page",pfet:"The last page of the file",pfec:"Ready to start? Request the service you need right here.",rot:"Rotate your phone to landscape for a clearer view.",wa:"Chat on WhatsApp",gsi:"Sign in with Google & share your review",gso:"Sign out",iah:"Open this site in Chrome or Safari to sign in with Google.",upd:"Update your review",ed:"Edited",ok2:"Thank you 💙 Your review is live.",ok3:"Your review was updated ✅",er3:"Something went wrong. Please try again shortly.",d0:"Home",d1:"Services",d2:"Work",d3:"Reviews",d4:"Contact",fbd:"Your approximate budget",bk:"Back",nx:"Next",rl:"Posting…",ro:"Your review is live. Thank you 💙",re2:"Connection problem. Your review is saved on this device and will retry automatically."}};
 const OPT={d:[["منشور سوشيال","Social post"],["ستوري","Story"],["غلاف","Cover"],["بانر","Banner"],["كارت شخصي","Business card"],["أخرى","Other"]],m:[["إدارة سوشيال ميديا","Social media management"],["ميديا باينج","Media buying"],["حملات إعلانية","Ad campaigns"],["خطة تسويق","Marketing plan"],["حلول بالذكاء الاصطناعي","AI solutions"],["أخرى","Other"]]};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -438,13 +440,11 @@ function rlOk(){try{const a=JSON.parse(ls.g(RL_KEY)||'[]'),n=Date.now();const d=
   if(d.some(x=>n-x<3*60e3))return false; return d.length<8;}catch(e){return true}}
 function rlMark(){try{const a=JSON.parse(ls.g(RL_KEY)||'[]'),n=Date.now();a.push(n);ls.s(RL_KEY,JSON.stringify(a.filter(x=>n-x<864e5)))}catch(e){}}
 function rvCard(r,i){
-  const t=T[L],w=document.createElement('div'),a=document.createElement('article'),who=document.createElement('div'),nm=document.createElement('div'),n=document.createElement('b'),sm=document.createElement('small'),s=document.createElement('div'),p=document.createElement('p');
-  const k=Math.min(5,Math.max(1,Number(r.rating)||0));
-  w.className='rv';w.style.setProperty('--d',i*.06+'s');a.className='g tilt rc';who.className='who';s.className='st';
-  n.textContent=r.name||'';nm.append(n);
-  if(r.project){sm.textContent=r.project;nm.append(sm)}
-  who.append(nm);s.textContent='★'.repeat(k)+'☆'.repeat(5-k);s.setAttribute('aria-label',k+'/'+5);
-  p.textContent=r.body||'';a.append(who,s,p);w.append(a);return w;
+  const w=document.createElement('div'),a=document.createElement('article'),who=document.createElement('div'),nm=document.createElement('div'),n=document.createElement('b'),p=document.createElement('p'),av=document.createElement('img');
+  w.className='rv';w.style.setProperty('--d',i*.06+'s');a.className='g tilt rc';who.className='who';
+  if(r.avatar_url){av.src=r.avatar_url;av.alt='';av.width=40;av.height=40;av.loading='lazy';av.style.cssText='border-radius:50%;object-fit:cover';who.append(av)}
+  n.textContent=r.author_name||'';nm.append(n);who.append(nm);
+  p.textContent=r.body||'';a.append(who,p);w.append(a);return w;
 }
 function drawRv(){
   const box=$('#rg');box.textContent='';const t=T[L];
@@ -458,29 +458,56 @@ function drawRv(){
 }
 async function loadRv(){
   try{
-    const r=await rvApi('?select=id,name,project,body,rating,created_at&order=created_at.desc&limit=200');
+    const r=await rvApi('?select=id,user_id,author_name,avatar_url,body,created_at&order=created_at.desc&limit=200');
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();
     if(Array.isArray(j)){rvAll=j;drawRv()}
   }catch(e){console.warn('reviews: load failed',e)}
 }
+/* ---- دخول جوجل: إعادة توجيه ثم قراءة الجلسة من الهاش ---- */
+const AUTH_KEY='rv_session';
+function sess(){try{return JSON.parse(ls.g(AUTH_KEY)||'null')}catch(e){return null}}
+function saveSess(o){try{ls.s(AUTH_KEY,JSON.stringify(o))}catch(e){}}
+function clearSess(){try{ls.s(AUTH_KEY,'')}catch(e){}}
+function jwtPayload(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}}
+function readHash(){
+  if(!location.hash||location.hash.length<8)return null;
+  const h=new URLSearchParams(location.hash.slice(1));
+  const at=h.get('access_token');
+  if(at){const pl=jwtPayload(at)||{};const md=pl.user_metadata||{};
+    const s2={token:at,uid:pl.sub,email:pl.email,name:md.full_name||md.name||'',avatar:md.avatar_url||md.picture||''};
+    saveSess(s2);history.replaceState(null,'',location.pathname+location.search);return s2}
+  return null;
+}
+function paintWho(){
+  const s2=sess(),t=T[L];
+  const on=!!(s2&&s2.token);
+  if($('#who'))$('#who').hidden=!on;
+  if($('#rgsi'))$('#rgsi').hidden=on;
+  if($('#rgin'))$('#rgin').hidden=on;
+  if($('#rwrap'))$('#rwrap').hidden=!on;
+  if($('#rb'))$('#rb').hidden=!on;
+  if(on){
+    if($('#wnm'))$('#wnm').textContent=s2.name||s2.email||'';
+    const av=$('#wav');
+    if(av){ if(s2.avatar){av.src=s2.avatar;av.hidden=false}else av.hidden=true }
+  }
+}
 async function submitRv(e){
   e.preventDefault();
-  const f=e.target.elements,btn=$('#rb'),st=$('#rs'),t=T[L];
-  const hp=(f.hp.value||'').trim(),name=(f.n.value||'').trim(),project=(f.ro.value||'').trim(),body=(f.t.value||'').trim();
-  /* فخ الروبوتات: لو الحقل المخفي اتملى، منعملش أي حاجة ونقول تم */
-  if(hp){st.className='rs ok';st.textContent=t.ok2;e.target.reset();rate=0;paint();return}
-  if(!rate){st.className='rs er';st.textContent=t.rneed;$('#stars').firstElementChild.focus();return}
-  if(name.length<2||project.length<2||body.length<10){st.className='rs er';st.textContent=t.rshort;return}
+  const f=e.target.elements,btn=$('#rb'),st=$('#rs'),t=T[L],s2=sess();
+  const body=(f.t.value||'').trim();
+  if(!s2||!s2.token){st.className='rs er';st.textContent=t.gsi;return}
+  if(body.length<2){st.className='rs er';st.textContent=t.rshort;return}
   if(!rlOk()){st.className='rs er';st.textContent=t.rwait;return}
   btn.disabled=true;st.className='rs';st.textContent=t.rl;
   try{
-    const r=await rvApi('',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({name,project,body,rating:rate})});
+    const r=await fetch(SUPABASE_URL+'/rest/v1/reviews',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+s2.token,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({user_id:s2.uid,author_name:s2.name||s2.email||'',avatar_url:s2.avatar||null,body})});
     if(!r.ok){throw new Error(await r.text())}
     const row=(await r.json())[0];
     if(row){rvAll=[row,...rvAll];drawRv()}
     rlMark();st.className='rs ok';st.textContent=t.ok2;
-    e.target.reset();rate=0;paint();
+    e.target.reset();paintWho();
     const first=$('#rg .rc');if(first)setTimeout(()=>first.scrollIntoView({block:'center',behavior:'smooth'}),120);
   }catch(err){console.warn('reviews: post failed',err);st.className='rs er';st.textContent=t.er3}
   btn.disabled=false;
@@ -535,6 +562,9 @@ for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b
 $('#stars').addEventListener('keydown',e=>{const k=e.key;if(!/^[1-5]$|ArrowRight|ArrowLeft|ArrowUp|ArrowDown/.test(k))return;e.preventDefault();const rtl=D.dir==='rtl';let n=rate||0;if(/^[1-5]$/.test(k))n=+k;else{const d=(k==='ArrowRight')?(rtl?-1:1):(k==='ArrowLeft')?(rtl?1:-1):(k==='ArrowUp'?-1:1);n=Math.min(5,Math.max(1,(n||1)+d))}rate=n;paint();$('#stars').children[n-1].focus()});
 paint();setT(ls.g('t')==='light'?'light':'dark');setL(L);drawRv();loadRv();
 $('#rform').onsubmit=submitRv;$('#rmore').onclick=()=>{rvShown+=24;drawRv()};
+readHash();paintWho();
+$('#rgin').onclick=()=>{location.href=SUPABASE_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)};
+$('#rout').onclick=()=>{clearSess();paintWho();};
 $$('.rv').forEach(e=>io.observe(e));
 
 $('#lg').onclick=e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)};
