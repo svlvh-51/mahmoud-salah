@@ -215,12 +215,12 @@ fieldset{border:0;padding:0;min-width:0;display:grid;gap:1.1rem}legend{font-weig
 [data-theme=light] .nv{background:rgba(255,255,255,.72)}
 [data-theme=light] .fab{color:#fff}
 [data-theme=light] .dock a.on{background:#0a6ea3;color:#fff;box-shadow:0 6px 16px rgba(10,110,163,.35)}
-.fab{inset-block-end:5.4rem!important}footer{padding-bottom:9rem!important}
+.fab{inset-block-end:5.4rem!important;width:3.75rem;height:3.75rem;padding:0;gap:0;justify-content:center;border-radius:50%}.fab .fl{display:none}.fab svg{width:1.9rem;height:1.9rem}footer{padding-bottom:10rem!important}
 html{scroll-padding-bottom:12rem}
-#reviews{padding-bottom:8.5rem}
+#reviews{padding-bottom:4rem}.rs:empty{display:none}
 .fab,.dock{transition:opacity .25s,transform .3s}
 html.rvzone .fab,html.rvzone .dock{opacity:0;pointer-events:none}
-html.rvzone .dock{transform:translateY(130%)}
+html.rvzone .dock{transform:translateY(130%)}html.ctzone .fab{opacity:0;pointer-events:none}
 html.typing .dock{opacity:0;pointer-events:none;transform:translateY(130%)}
 #rform .fi{scroll-margin-bottom:11rem}
 #stars button{scroll-margin-bottom:11rem}}
@@ -289,6 +289,47 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
 @keyframes rg{0%{box-shadow:0 0 0 0 rgba(92,214,255,.55)}100%{box-shadow:0 0 0 1.4rem rgba(92,214,255,0)}}
 @keyframes sh{40%,100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== 14 Dec: calmer scale, compact stats, official Google button ===== */
+h1{font-size:clamp(2.05rem,5.3vw,3.35rem)}
+.sh h2,.ab h2{font-size:clamp(1.65rem,3.4vw,2.15rem)}
+section{padding-block:clamp(3.75rem,8.5vw,7.5rem)}
+.sh{margin:0 auto clamp(2.2rem,4.6vw,3.6rem)}
+.b{padding:.9rem 1.6rem;font-size:.95rem}
+.b.sm{padding:.6rem 1.05rem;font-size:.85rem}
+.b.p.big{padding:1.05rem 2.1rem;min-height:3.8rem;font-size:1.1rem}
+.stats{margin-top:2.2rem;gap:1.9rem}
+.stats b{font-size:1.8rem}
+.ctab{padding:clamp(1.9rem,5vw,3.4rem) 1.5rem}
+.hero{padding-top:7rem;padding-bottom:3rem}
+.hg{gap:2.6rem}
+.sub{font-size:clamp(1rem,1.7vw,1.2rem);margin:1.2rem 0 2rem}
+.b.wide .ar{display:none}
+html.faboff .fab{opacity:0;pointer-events:none}
+.b.p.sm::after{content:none}
+.seg button{display:grid;place-items:center}
+.seg button svg{display:block}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:99px;padding:.8rem 1.35rem;font-weight:700;font-size:.95rem;line-height:1;min-height:3rem;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.gbtn:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gbtn:active{transform:none}
+.gbtn:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.gbtn .gico{width:1.15rem;height:1.15rem;flex:none}
+.sc h3 .sen{display:block;font-size:.76em;font-weight:500;color:var(--mut);margin-top:.2rem;letter-spacing:.01em}
+@media(max-width:820px){#reviews{padding-bottom:2rem}}
+@media(max-width:480px){
+.sc,.rc{padding:1.1rem}
+.sc h3{font-size:1.02rem;line-height:1.4}
+.sc p{font-size:.9rem;line-height:1.7}
+.ico{width:3rem;height:3rem;font-size:1.5rem;margin-bottom:.8rem;border-radius:.9rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;margin-top:1.7rem}
+.stats>div{display:block}
+.stats b{font-size:1.35rem;min-width:0}
+.stats span{font-size:.82rem;line-height:1.45;display:block;margin-top:.15rem}
+h1{font-size:clamp(1.75rem,7.6vw,2.3rem)}
+.sh h2,.ab h2{font-size:clamp(1.45rem,5.6vw,1.9rem)}
+section{padding-block:clamp(3rem,9vw,4.5rem)}
+.hero{padding-top:6rem;padding-bottom:2.5rem}
+}
 </style>
 </head>
 <body>
@@ -299,7 +340,7 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
 <header class="nv g">
   <a href="#top" class="lgo" aria-label="Mahmoud Salah"></a>
   <nav class="nl"><a href="#services" data-t="n1">خدماتي</a><a href="#work" data-t="n2">أعمالي</a><a href="#reviews" data-t="n3">آراء العملاء</a><a href="#contact" data-t="n4">تواصل</a></nav>
-  <div class="ct"><div class="seg" id="lg" role="group" aria-label="Language"><button type="button" data-l="ar" aria-pressed="true">ع</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><div class="seg" id="th" role="group" aria-label="Theme"><button type="button" data-m="dark" aria-pressed="true" aria-label="Dark">🌙</button><button type="button" data-m="light" aria-pressed="false" aria-label="Light">☀</button></div><button class="b p sm" data-o="d" data-t="nc">ابدأ مشروعك</button></div>
+  <div class="ct"><div class="seg" id="lg" role="group" aria-label="Language"><button type="button" data-l="ar" aria-pressed="true">ع</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><div class="seg" id="th" role="group" aria-label="Theme"><button type="button" data-m="dark" aria-pressed="true" aria-label="Dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.9A8.6 8.6 0 1 1 11.1 3a6.7 6.7 0 0 0 9.9 9.9z"/></svg></button><button type="button" data-m="light" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M4.7 12H2.6M21.4 12h-2.1M6.1 6.1l1.5 1.5M16.4 16.4l1.5 1.5M17.9 6.1l-1.5 1.5M7.6 16.4l-1.5 1.5"/></svg></button></div><button class="b p sm" data-o="d" data-t="nc">ابدأ مشروعك</button></div>
 </header>
 
 <main>
@@ -308,9 +349,9 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
     <span class="bd g" data-h style="--i:0"><i></i><span data-t="bd">متاح لمشاريع جديدة</span></span>
     <h1>تصميم بصري وتسويق ذكي يبني علامات قوية</h1>
     <p class="sub" data-h style="--i:10" data-t="sub">مصمم جرافيك ومسوّق رقمي، بحوّل فكرتك لتصميم احترافي وخطة تسويق توصّلك لعملائك.</p>
-    <div class="cr hx" data-h style="--i:11"><button class="b p" data-o="d" data-t="c1">اطلب تصميم</button><button class="b p mk" data-o="m" data-t="c2">اطلب خدمة تسويق</button></div>
+    <div class="cr hx" data-h style="--i:11"><button class="b p mk" data-o="m" data-t="c2">احجز استشارة تسويقية</button><button class="b p" data-o="d" data-t="c1">أطلب تصميم</button></div>
     <div class="cr hw" data-h style="--i:12"><button type="button" class="b wide" data-pf><span aria-hidden="true">🗂️</span><span data-t="pfb">شوف أعمالي</span><span class="ar" aria-hidden="true">←</span></button></div>
-    <div class="stats" data-h style="--i:13"><div><b>1+</b><span data-t="s1">سنة خبرة</span></div><div><b>3</b><span data-t="s2">مجالات: تصميم · ماركتنج · ميديا باينج</span></div><div><b>6</b><span data-t="s3">أدوات: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI</span></div></div>
+    <div class="stats" data-h style="--i:13"><div><b>+45</b><span data-t="s1">مشروع ناجح</span></div><div><b>+4</b><span data-t="s2">قطاعات تجارية: صناعي · عقاري وتشطيبات · طبي · رياضي</span></div><div><b>360°</b><span data-t="s3">منظومة متكاملة: استراتيجية · إعلانات · تصميم</span></div><div><b>ROI</b><span data-t="s4">تركيز على العائد: تقليل الهدر وزيادة التحويل</span></div><div><b>3</b><span data-t="s5">مجالات: تصميم · ماركتنج · ميديا باينج</span></div><div><b>6</b><span data-t="s6">أدوات: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI</span></div></div>
   </div>
   <div class="orb" data-h style="--i:3">
     <div class="core g"><div class="lgo"></div></div>
@@ -336,7 +377,7 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
 <section id="about"><div class="w"><div class="g ab rv"><div><h2 data-t="abh">عنّي</h2><p data-t="abp" style="color:var(--mut);margin-top:1rem">أنا محمود صلاح، مصمم جرافيك ومسوّق من شبين القناطر. بشتغل مع أفراد وشركات ناشئة وعلامات تجارية ووكالات: بصمم هويات بصرية وسوشيال ميديا ومطبوعات، وبدير كمان التسويق والحملات الممولة. مبدئي واحد: التصميم لازم يحل مشكلة، مش بس يبقى شكله حلو. اشتغلت في قطاعات زي الأبواب المصفحة والديكور، والمطبوعات، والجيم واللياقة، والطبي والعلمي. معايا شهادة تصميم جرافيك من أمين أكاديمي وشهادة تسويق من DMA، وبدرس إدارة أعمال (قسم تسويق)، وبشارك اللي بتعلمه في محتوى قصير باسم Junior Vibes.</p></div><div class="tg" id="tg"><span>Design</span><span>Marketing</span><span>Media Buying</span><span>Photoshop</span><span>Illustrator</span><span>CapCut</span><span>Meta Ads</span><span>Ads Library</span><span>AI</span></div></div></div></section>
 
 <section id="reviews"><div class="w"><div class="sh rv"><h2 data-t="rvh">آراء العملاء</h2><p data-t="rvp">تجربتك تفرق معانا، شاركها هنا.</p></div>
-  <div class="gr" id="rg"></div><p class="em" id="re" data-t="rve">لسه مفيش آراء. كن أول واحد يحكي تجربته معايا ✨</p>
+  <div class="gr" id="rg"></div><p class="em" id="re" hidden></p>
   <div style="display:flex;justify-content:center;margin-top:1.4rem"><button type="button" class="b s" id="rmore" hidden>شوف آراء أكتر</button></div>
   <form id="rform" class="rv" style="display:grid;gap:1.1rem;max-width:34rem;margin:2.6rem auto 0">
     <h3 data-t="rfh" style="font-size:1.25rem">اكتب رأيك</h3>
@@ -346,7 +387,7 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
       <button type="button" class="b s sm" id="rout" data-t="gso" style="margin-inline-start:auto">خروج</button>
     </div>
     <p id="rgsi" style="text-align:center;color:var(--muted)"><span data-t="gsi">سجّل دخول بجوجل وشاركنا رأيك</span></p>
-    <button type="button" class="b p" id="rgin" style="justify-self:center">Google</button>
+    <button type="button" class="gbtn" id="rgin" style="justify-self:center"><svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-t="gsib">المتابعة بحساب جوجل</span></button>
     <label class="f" id="rwrap" hidden><span data-t="rvt">احكيلي عن تجربتك</span><textarea class="fi" name="t" required minlength="2" maxlength="1200"></textarea></label>
     <button class="b p" type="submit" id="rb" data-t="rvs" style="justify-self:center" hidden>انشر رأيي</button>
     <p class="rs" id="rs" role="status" aria-live="polite"></p>
@@ -354,7 +395,7 @@ html.js .rv{filter:none;transform:translateY(24px);transition:opacity .6s,transf
 </div></section>
 
 <section id="contact"><div class="w"><div class="g ctab rv"><h2 data-t="cth">جاهز نبدأ مشروعك؟</h2><p data-t="ctp">ابعتلي التفاصيل وهرد عليك على واتساب.</p>
-  <div class="cr" style="justify-content:center"><button class="b p" data-o="d" data-t="c1">اطلب تصميم</button><button class="b p mk" data-o="m" data-t="c2">اطلب خدمة تسويق</button></div></div></div></section>
+  <div class="cr" style="justify-content:center"><button class="b p mk" data-o="m" data-t="c2">اطلب خدمة تسويق</button><button class="b p" data-o="d" data-t="c1">اطلب تصميم</button></div></div></div></section>
 </main>
 
 <footer><div class="w"><div><a href="https://www.behance.net/mahmoudsalah_" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201554276428" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:svlvh51@gmail.com">Email</a></div><p>© <span id="yr">2027</span> Mahmoud Salah</p></div></footer>
@@ -397,26 +438,26 @@ const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v
 const rvApi=(q,o={})=>fetch(SUPABASE_URL+'/rest/v1/reviews'+q,{...o,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',...(o.headers||{})}});
 const INAPP=/(Instagram|FBAN|FBAV|Messenger|TikTok|Snapchat|Line\/)/i.test(navigator.userAgent);
 const BUD=[["500 – 1,000 جنيه","500 – 1,000 EGP"],["1,000 – 2,000 جنيه","1,000 – 2,000 EGP"],["2,000 – 10,000 جنيه","2,000 – 10,000 EGP"],["أكتر من 10,000 جنيه","Over 10,000 EGP"],["لسه مش محددة","Not sure yet"]];
-const IC=['🎨','🪪','🖨️','📱','📈','🎯','📣','🤖'],TOOLS=['Design','Marketing','Media Buying','Photoshop','Illustrator','CapCut','Meta Ads','Ads Library','AI'],MQ=['Design','Marketing','Media Buying','Meta Ads','Ads Library','AI','Branding','Print'];
+const IC=['📈','🎯','🧩','🪪','🎨','🖨️','🤖'],TOOLS=['Design','Marketing','Media Buying','Photoshop','Illustrator','CapCut','Meta Ads','Ads Library','AI'],MQ=['Design','Marketing','Media Buying','Meta Ads','Ads Library','AI','Branding','Print'];
 /* كل خدمة بتفتح النافذة المناسبة (d=تصميم, m=تسويق) وتختار نوع الخدمة تلقائياً */
-const SVK=[['d',''],['d',''],['d',''],['d','منشور سوشيال'],['m','خطة تسويق'],['m','ميديا باينج'],['m','حملات إعلانية'],['m','حلول بالذكاء الاصطناعي']];
+const SVK=[['m','خطة تسويق'],['m','ميديا باينج'],['m','حملات إعلانية'],['d',''],['d','منشور سوشيال'],['d',''],['m','حلول بالذكاء الاصطناعي']];
 /* اللوجو كـ SVG تقريبي: استبدل الـ paths بالـ Image Trace من Illustrator للنسخة الدقيقة */
 const LOGO='<svg viewBox="-4 -3 130 96" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" style="--k:0" d="M102 6H26C6 6 2 30 26 29H46L28 56"/><path pathLength="1" style="--k:1;stroke-width:14" d="M66 24L46 54"/><path pathLength="1" style="--k:2;stroke-width:14" d="M88 24L68 54"/><path pathLength="1" style="--k:3" d="M12 84H98C120 84 120 57 96 57H84L106 24"/></svg>';
 const T={
-ar:{mtitle:"محمود صلاح | مصمم جرافيك ومسوّق رقمي",mdesc:"تصميم بصري وتسويق ذكي يبني علامات قوية: هويات بصرية، سوشيال ميديا، مطبوعات، وحملات إعلانية.",n1:"خدماتي",n2:"أعمالي",n3:"آراء العملاء",n4:"تواصل",nc:"ابدأ مشروعك",bd:"متاح لمشاريع جديدة",h1:"تصميم بصري وتسويق ذكي يبني علامات قوية",sub:"مصمم جرافيك ومسوّق رقمي، بحوّل فكرتك لتصميم احترافي وخطة تسويق توصّلك لعملائك.",c1:"اطلب تصميم",c2:"اطلب خدمة تسويق",s1:"سنة خبرة",s2:"مجالات: تصميم · ماركتنج · ميديا باينج",s3:"أدوات: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI",
+ar:{mtitle:"محمود صلاح | مصمم جرافيك ومسوّق رقمي",mdesc:"تصميم بصري وتسويق ذكي يبني علامات قوية: هويات بصرية، سوشيال ميديا، مطبوعات، وحملات إعلانية.",n1:"خدماتي",n2:"أعمالي",n3:"آراء العملاء",n4:"تواصل",nc:"ابدأ مشروعك",bd:"متاح لمشاريع جديدة",h1:"تصميم بصري وتسويق ذكي يبني علامات قوية",sub:"مصمم جرافيك ومسوّق رقمي، بحوّل فكرتك لتصميم احترافي وخطة تسويق توصّلك لعملائك.",c1:"أطلب تصميم",c2:"احجز استشارة تسويقية",s1:"مشروع ناجح",s2:"قطاعات تجارية: صناعي · عقاري وتشطيبات · طبي · رياضي",s3:"منظومة متكاملة: استراتيجية · إعلانات · تصميم",s4:"تركيز على العائد: تقليل الهدر وزيادة التحويل",s5:"مجالات: تصميم · ماركتنج · ميديا باينج",s6:"أدوات: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI",
 svh:"خدماتي",svp:"من التصميم للتسويق والميديا باينج: كل اللي براندك محتاجه في مكان واحد.",
-sv:[["التصميم الجرافيكي","بوستات وإعلانات وتصميمات بصرية بتلفت الانتباه وبتوصّل رسالتك بوضوح."],["الهويات البصرية","لوجو ونظام هوية متكامل يخلّي براندك مميز ومتذكَّر."],["المطبوعات والتغليف","فلايرز وبروشورات وكتالوجات وباكدجينج جاهزة للطباعة بألوان مظبوطة."],["السوشيال ميديا","بوستات وستوريز وأغلفة بهوية ثابتة على كل منصاتك."],["التسويق","خطة تسويق واضحة تحدد جمهورك ورسالتك وقنوات الوصول ليهم."],["الميديا باينج","إدارة إعلانات ممولة على Meta Ads، وبحث المنافسين عبر Ads Library، وتحسين النتائج بالأرقام."],["حملات الإعلانات","حملات متكاملة من الفكرة والتصميم لحد التنفيذ والمتابعة."],["أدوات الذكاء الاصطناعي","استخدام AI في الأفكار والتحليل والتصميم لتسريع الشغل وتحسين الجودة."]],
+sv:[["الاستراتيجيات وخطط التسويق (Marketing Strategy)","بناء خطط نمو (B2B & B2C)، تحليل السوق والمنافسين، وتحديد الرسائل البيعية اللي بتقفل صفقات."],["الميديا باينج وإدارة الإعلانات (Media Buying - Meta Ads)","إدارة حملات ممولة مبنية على الاختبارات والأرقام، تقليل تكلفة العميل المحتمل (CPL)، ومراقبة المنافسين عبر Ads Library."],["إدارة الحملات المتكاملة (Full-Funnel Campaigns)","من الفكرة والـ Hook الإعلاني، للتصميم والفيديو، لحد ربط الإعلان برسائل البيع وتحسين التحويل."],["الهويات البصرية (Brand Identity)","بناء هوية بصرية كاملة تخلي شركتك تظهر بمظهر احترافي يبني ثقة فورية مع العملاء والتجار."],["التصميم الجرافيكي والسوشيال ميديا (Visuals & Social Media)","تصميمات إعلانية وبوستات معموله عشان تحل اعتراض عند العميل وتوقفه وهو بيعمل Scroll، مش مجرد شكل جمالي."],["المطبوعات والكتالوجات (Print & Packaging)","كتالوجات تقنية وبروشورات تخدم فريق المبيعات والتجار في المعارض."],["الذكاء الاصطناعي (AI)","تسريع إنتاج الأفكار وتحليل البيانات والمحتوى بأحدث أدوات الـ AI."]],
 wkh:"أعمالي",wkp:"ملف أعمال منظم بالأقسام، تفتحه وتتفرج من غير ما تسيب الموقع.",wkb:"شوف كمان على Behance ↗",
 abh:"عنّي",abp:"أنا محمود صلاح، مصمم جرافيك ومسوّق من شبين القناطر. بشتغل مع أفراد وشركات ناشئة وعلامات تجارية ووكالات: بصمم هويات بصرية وسوشيال ميديا ومطبوعات، وبدير كمان التسويق والحملات الممولة. مبدئي واحد: التصميم لازم يحل مشكلة، مش بس يبقى شكله حلو. اشتغلت في قطاعات زي الأبواب المصفحة والديكور، والمطبوعات، والجيم واللياقة، والطبي والعلمي. معايا شهادة تصميم جرافيك من أمين أكاديمي وشهادة تسويق من DMA، وبدرس إدارة أعمال (قسم تسويق)، وبشارك اللي بتعلمه في محتوى قصير باسم Junior Vibes.",
 rvh:"آراء العملاء",rvp:"تجربتك معايا بتفرق، وبتساعد غيرك ياخد قراره بثقة.",rve:"لسه مفيش آراء. كن أول واحد يحكي تجربته معايا ✨",rfh:"اكتب رأيك",rn:"اسمك",rr:"تقييمك",rvt:"احكيلي عن تجربتك",rvs:"انشر رأيي",rmore:"شوف آراء أكتر ({n})",rneed:"اختار تقييمك الأول (من 1 لـ 5 نجوم).",rshort:"الاسم واسم المشروع حرفين على الأقل، والكلام 10 حروف على الأقل.",rwait:"استنى شوية قبل ما تنشر رأي تاني.",fn:"الاسم",
-cth:"جاهز نبدأ مشروعك؟",ctp:"ابعتلي التفاصيل وهرد عليك على واتساب.",fp:"رقم الموبايل",fv:"الخدمة المطلوبة",fd:"وصف المشروع",pd:"احكيلي عن فكرتك وهدفك…",send:"ابعت على واتساب",dt:"طلب تصميم",mt:"طلب خدمة تسويق",fr:"اسم المشروع",dm:"رأي تجريبي",lo:"الآراء لسه مش مفعّلة، هتشتغل أول ما يتم ربط قاعدة البيانات.",sb:"اطلب الخدمة",pfb:"شوف أعمالي",pft:"ملف أعمالي كامل",pfd:"هويات بصرية وحملات وسوشيال ميديا وشركات، مترتبة في مكان واحد وتقدر تتنقل بينها من الفهرس.",pft2:"البورتفوليو",pfa:"الكل",pfi:"الملف التعريفي",pfit:"غلاف وأول صفحتين من الملف",pfe:"الختام",pfet:"آخر صفحة في الملف",pfec:"جاهز نبدأ؟ اطلب الخدمة اللي محتاجها من هنا.",rot:"لف الموبايل للعرض الأفقي عشان تشوف أوضح.",wa:"كلّمني على واتساب",gsi:"سجّل دخول بجوجل وشاركنا رأيك",gso:"خروج",iah:"افتح الموقع من Chrome أو Safari عشان تقدر تسجّل بجوجل.",upd:"حدّث رأيك",ed:"تم التعديل",ok2:"شكراً ليك 💙 رأيك اتنشر.",ok3:"تم تحديث رأيك ✅",er3:"حصلت مشكلة، جرّب تاني بعد شوية.",d0:"الرئيسية",d1:"خدماتي",d2:"أعمالي",d3:"الآراء",d4:"تواصل",fbd:"ميزانيتك التقريبية",bk:"رجوع",nx:"التالي",rl:"جاري النشر…",ro:"تم نشر رأيك، شكراً ليك 💙",re2:"حصلت مشكلة في الاتصال، رأيك اتحفظ مؤقتاً وهيتبعت تلقائياً."},
-en:{mtitle:"Mahmoud Salah | Graphic designer & digital marketer",mdesc:"Visual design and smart marketing that build strong brands: identities, social media, print and ad campaigns.",n1:"Services",n2:"Work",n3:"Reviews",n4:"Contact",nc:"Start a project",bd:"Open for new projects",h1:"Visual design and smart marketing that build strong brands",sub:"Graphic designer & digital marketer. I turn your idea into polished design and marketing that reaches your customers.",c1:"Request a design",c2:"Request marketing",s1:"Years of experience",s2:"Fields: Design · Marketing · Media Buying",s3:"Tools: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI",
+cth:"جاهز نبدأ مشروعك؟",ctp:"ابعتلي التفاصيل وهرد عليك على واتساب.",fp:"رقم الموبايل",fv:"الخدمة المطلوبة",fd:"وصف المشروع",pd:"احكيلي عن فكرتك وهدفك…",send:"ابعت على واتساب",dt:"طلب تصميم",mt:"طلب خدمة تسويق",fr:"اسم المشروع",dm:"رأي تجريبي",lo:"الآراء لسه مش مفعّلة، هتشتغل أول ما يتم ربط قاعدة البيانات.",sb:"اطلب الخدمة",pfb:"شوف أعمالي",pft:"ملف أعمالي كامل",pfd:"هويات بصرية وحملات وسوشيال ميديا وشركات، مترتبة في مكان واحد وتقدر تتنقل بينها من الفهرس.",pft2:"البورتفوليو",pfa:"الكل",pfi:"الملف التعريفي",pfit:"غلاف وأول صفحتين من الملف",pfe:"الختام",pfet:"آخر صفحة في الملف",pfec:"جاهز نبدأ؟ اطلب الخدمة اللي محتاجها من هنا.",rot:"لف الموبايل للعرض الأفقي عشان تشوف أوضح.",wa:"كلّمني على واتساب",gsi:"سجّل دخول بجوجل وشاركنا رأيك",gsib:"المتابعة بحساب جوجل",gso:"خروج",iah:"افتح الموقع من Chrome أو Safari عشان تقدر تسجّل بجوجل.",upd:"حدّث رأيك",ed:"تم التعديل",ok2:"شكراً ليك 💙 رأيك اتنشر.",ok3:"تم تحديث رأيك ✅",er3:"حصلت مشكلة، جرّب تاني بعد شوية.",d0:"الرئيسية",d1:"خدماتي",d2:"أعمالي",d3:"الآراء",d4:"تواصل",fbd:"ميزانيتك التقريبية",bk:"رجوع",nx:"التالي",rl:"جاري النشر…",ro:"تم نشر رأيك، شكراً ليك 💙",re2:"حصلت مشكلة في الاتصال، رأيك اتحفظ مؤقتاً وهيتبعت تلقائياً."},
+en:{mtitle:"Mahmoud Salah | Graphic designer & digital marketer",mdesc:"Visual design and smart marketing that build strong brands: identities, social media, print and ad campaigns.",n1:"Services",n2:"Work",n3:"Reviews",n4:"Contact",nc:"Start a project",bd:"Open for new projects",h1:"Visual design and smart marketing that build strong brands",sub:"Graphic designer & digital marketer. I turn your idea into polished design and marketing that reaches your customers.",c1:"Request a design",c2:"Book a marketing consultation",s1:"Successful projects",s2:"Business sectors: industrial · real estate & fit-out · medical · sports",s3:"Integrated system: strategy · ads · design",s4:"ROI focus: less waste, more conversion",s5:"Fields: Design · Marketing · Media Buying",s6:"Tools: Photoshop · Illustrator · CapCut · Meta Ads · Ads Library · AI",
 svh:"What I do",svp:"From design to marketing and media buying: everything your brand needs in one place.",
-sv:[["Graphic Design","Posts, ads and visuals that grab attention and deliver your message clearly."],["Brand Identity","Logos and full identity systems that make your brand memorable."],["Print & Packaging","Flyers, brochures, catalogs and packaging, print-ready with accurate color."],["Social Media","Posts, stories and covers with a consistent look across your platforms."],["Marketing","A clear marketing plan: audience, message and the channels to reach them."],["Media Buying","Paid ads on Meta Ads, competitor research via Ads Library, results optimized by the numbers."],["Ad Campaigns","Full campaigns from idea and design through launch and follow-up."],["AI Tools","AI for ideas, analysis and design to work faster and raise quality."]],
+sv:[["Marketing Strategy","Growth plans (B2B & B2C), market and competitor analysis, and the sales messages that close deals."],["Media Buying & Ads Management (Meta Ads)","Paid campaigns built on testing and numbers, lower cost per lead (CPL), and competitor tracking via Ads Library."],["Full-Funnel Campaigns","From the idea and the ad hook, through design and video, to linking the ad to sales messages and improving conversion."],["Brand Identity","A complete visual identity that makes your company look professional and builds instant trust with clients and merchants."],["Graphic Design & Social Media","Ad designs and posts made to answer an objection and stop the scroll, not just to look nice."],["Print & Catalogs","Technical catalogs and brochures that support your sales team and merchants at exhibitions."],["AI","Faster ideas, data analysis and content with the latest AI tools."]],
 wkh:"Selected work",wkp:"A portfolio organized by section. Open it and browse without leaving the site.",wkb:"More on Behance ↗",
 abh:"About",abp:"I'm Mahmoud Salah, a graphic designer and marketer from Shibin Al-Qanater. I work with individuals, startups, brands and agencies: visual identities, social media and print, plus marketing and paid campaigns. One principle: design has to solve a problem, not just look good. I've worked in armored doors and decor, print and prepress, gyms and fitness, medical and scientific sectors. I hold a Graphic Design certificate from Amin Academy and a Marketing certificate from DMA, study Business Administration (marketing track), and share what I learn in short content as Junior Vibes.",
 rvh:"Client reviews",rvp:"Your experience helps other people decide with confidence.",rve:"No reviews yet. Be the first to share your experience ✨",rfh:"Write a review",rn:"Your name",rr:"Your rating",rvt:"Tell me about your experience",rvs:"Post my review",rmore:"Show more reviews ({n})",rneed:"Pick your rating first (1 to 5 stars).",rshort:"Please write at least 2 characters.",rwait:"Please wait a little before posting another review.",fn:"Your name",
-cth:"Ready to start your project?",ctp:"Send me the details and I'll reply on WhatsApp.",fp:"Phone number",fv:"Service needed",fd:"Project description",pd:"Tell me about your idea and goal…",send:"Send via WhatsApp",dt:"Design request",mt:"Marketing request",fr:"Project name",dm:"Sample review",lo:"Reviews are not enabled yet. They will work once the database is connected.",sb:"Request this",pfb:"View my portfolio",pft:"My full portfolio",pfd:"Brand identities, campaigns, social media and company work, organized in one place with an index to jump around.",pft2:"Portfolio",pfa:"All",pfi:"The portfolio file",pfit:"Cover and the first two pages",pfe:"Closing page",pfet:"The last page of the file",pfec:"Ready to start? Request the service you need right here.",rot:"Rotate your phone to landscape for a clearer view.",wa:"Chat on WhatsApp",gsi:"Sign in with Google & share your review",gso:"Sign out",iah:"Open this site in Chrome or Safari to sign in with Google.",upd:"Update your review",ed:"Edited",ok2:"Thank you 💙 Your review is live.",ok3:"Your review was updated ✅",er3:"Something went wrong. Please try again shortly.",d0:"Home",d1:"Services",d2:"Work",d3:"Reviews",d4:"Contact",fbd:"Your approximate budget",bk:"Back",nx:"Next",rl:"Posting…",ro:"Your review is live. Thank you 💙",re2:"Connection problem. Your review is saved on this device and will retry automatically."}};
+cth:"Ready to start your project?",ctp:"Send me the details and I'll reply on WhatsApp.",fp:"Phone number",fv:"Service needed",fd:"Project description",pd:"Tell me about your idea and goal…",send:"Send via WhatsApp",dt:"Design request",mt:"Marketing request",fr:"Project name",dm:"Sample review",lo:"Reviews are not enabled yet. They will work once the database is connected.",sb:"Request this",pfb:"View my portfolio",pft:"My full portfolio",pfd:"Brand identities, campaigns, social media and company work, organized in one place with an index to jump around.",pft2:"Portfolio",pfa:"All",pfi:"The portfolio file",pfit:"Cover and the first two pages",pfe:"Closing page",pfet:"The last page of the file",pfec:"Ready to start? Request the service you need right here.",rot:"Rotate your phone to landscape for a clearer view.",wa:"Chat on WhatsApp",gsi:"Sign in with Google & share your review",gsib:"Continue with Google",gso:"Sign out",iah:"Open this site in Chrome or Safari to sign in with Google.",upd:"Update your review",ed:"Edited",ok2:"Thank you 💙 Your review is live.",ok3:"Your review was updated ✅",er3:"Something went wrong. Please try again shortly.",d0:"Home",d1:"Services",d2:"Work",d3:"Reviews",d4:"Contact",fbd:"Your approximate budget",bk:"Back",nx:"Next",rl:"Posting…",ro:"Your review is live. Thank you 💙",re2:"Connection problem. Your review is saved on this device and will retry automatically."}};
 const OPT={d:[["منشور سوشيال","Social post"],["ستوري","Story"],["غلاف","Cover"],["بانر","Banner"],["كارت شخصي","Business card"],["أخرى","Other"]],m:[["إدارة سوشيال ميديا","Social media management"],["ميديا باينج","Media buying"],["حملات إعلانية","Ad campaigns"],["خطة تسويق","Marketing plan"],["حلول بالذكاء الاصطناعي","AI solutions"],["أخرى","Other"]]};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 let L=ls.g('l')==='en'?'en':'ar',rate=0,kind='d',rvAll=[],rvShown=24,st2=0;
@@ -430,9 +471,9 @@ function setL(l){
   document.title=t.mtitle;const md=document.querySelector('meta[name=description]');if(md)md.content=t.mdesc;
   [['og:title',t.mtitle],['og:description',t.mdesc],['twitter:title',t.mtitle],['twitter:description',t.mdesc]].forEach(([k,v])=>{const m=document.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]');if(m)m.setAttribute('content',v)});
   $('h1').innerHTML=t.h1.split(' ').map((w,i)=>`<span data-h style="--i:${i+1};display:inline-block">${w}</span>`).join(' ');
-  $('#sv').innerHTML=t.sv.map(([a,b],i)=>`<div class="rv" style="--d:${i*.08}s"><article class="g tilt sc"><div class="ico">${IC[i]}</div><h3>${a}</h3><p>${b}</p><button class="b s sm" type="button" data-o="${SVK[i][0]}" data-pre="${SVK[i][1]}">${t.sb}</button></article></div>`).join('');
+  $('#sv').innerHTML=t.sv.map(([a,b],i)=>{const m=a.match(/^(.*?)\s*\((.+)\)\s*$/);const h=m?`${m[1]}<span class="sen">${m[2]}</span>`:a;return `<div class="rv" style="--d:${i*.08}s"><article class="g tilt sc"><div class="ico">${IC[i]}</div><h3>${h}</h3><p>${b}</p><button class="b s sm" type="button" data-o="${SVK[i][0]}" data-pre="${SVK[i][1]}">${t.sb}</button></article></div>`}).join('');
     $$('.rv:not(.in)').forEach(e=>io.observe(e));
-  drawRv();if($("#pf").open)drawPf();
+  drawRv();if($("#pf").open)drawPf();if(typeof floatCheck==='function')setTimeout(floatCheck,150);
 }
 function setT(t){D.dataset.theme=t;ls.s('t',t);$$('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===t))}
 const RL_KEY='rv_sent';
@@ -448,7 +489,7 @@ function rvCard(r,i){
 }
 function drawRv(){
   const box=$('#rg');box.textContent='';const t=T[L];
-  $('#re').hidden=rvAll.length>0;
+  $('#re').hidden=true;
   const frag=document.createDocumentFragment();
   rvAll.slice(0,rvShown).forEach((r,i)=>frag.append(rvCard(r,i)));
   box.append(frag);
@@ -576,18 +617,27 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.d
 ['top','services','work','reviews','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 /* الأزرار العائمة (واتساب + شريط التنقل) تختفي لما تكون فوق نموذج الآراء أو كروتها */
 let rvQ=false;
+function fabClear(){const fe=$('.fab');if(!fe)return true;const r=fe.getBoundingClientRect();
+  const pts=[[r.left+8,r.top+8],[r.right-8,r.top+8],[r.left+8,r.bottom-8],[r.right-8,r.bottom-8],[(r.left+r.right)/2,(r.top+r.bottom)/2]];
+  for(let i=0;i<pts.length;i++){const x=pts[i][0],y=pts[i][1];if(x<0||y<0||x>innerWidth||y>innerHeight)continue;
+    const st=document.elementsFromPoint(x,y).filter(e=>e!==fe&&!fe.contains(e));const el=st[0];if(!el)continue;
+    if(el.closest('.orb,.core,.lgo'))return false;
+    if(/^(P|SPAN|B|I|SMALL|H1|H2|H3|H4|LI|BUTTON|A|IMG|SVG|PATH|CIRCLE|LABEL|INPUT|TEXTAREA|SELECT)$/.test(el.tagName))return false;
+    if((el.textContent||'').trim()&&el.children.length===0)return false;}
+  return true;}
 function floatCheck(){
   rvQ=false;const f=$('#rform'),g=$('#rg');if(!f)return;
   const vh=innerHeight,band=vh-Math.max(170,Math.min(230,vh*.26));
   const near=r=>r&&r.bottom>band&&r.top<vh;
-  const hit=near(f.getBoundingClientRect());
+  const ct=$('#contact .ctab');const hit=near(f.getBoundingClientRect());
   let anyCard=false;
   if(g&&g.children.length){const cs=g.children,n=Math.min(cs.length,60);
     for(let i=0;i<n;i++){const b=cs[i].getBoundingClientRect();if(b.bottom>band&&b.top<vh){anyCard=true;break}}}
-  rvQ=hit||anyCard;D.classList.toggle('rvzone',rvQ);
+  rvQ=hit||anyCard;D.classList.toggle('rvzone',rvQ);D.classList.toggle('ctzone',!!ct&&near(ct.getBoundingClientRect()));
+  D.classList.toggle('faboff',!fabClear());
 }
 let rvT=false;const rvOnScroll=()=>{if(rvT)return;rvT=true;requestAnimationFrame(()=>{rvT=false;floatCheck()})};
-addEventListener('scroll',rvOnScroll,{passive:true});addEventListener('resize',rvOnScroll);setTimeout(floatCheck,600);
+addEventListener('scroll',rvOnScroll,{passive:true});addEventListener('resize',rvOnScroll);let fcN=0;const fcT=setInterval(()=>{floatCheck();if(++fcN>8)clearInterval(fcT)},700);addEventListener('load',()=>setTimeout(floatCheck,200));
 document.addEventListener('click',e=>{if(e.target.closest('[data-pf]'))return pfOpen();const o=e.target.closest('[data-o]');if(o)openF(o.dataset.o,o.dataset.pre)});
 $('#dlg .x').onclick=()=>$('#dlg').close();
 $('#pfx').onclick=()=>$('#pf').close();
@@ -630,3 +680,4 @@ setTimeout(done,4500);window.__ok=1;
 </script>
 </body>
 </html>
+
